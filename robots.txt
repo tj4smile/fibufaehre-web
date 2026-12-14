@@ -1,0 +1,3 @@
+# Seiten tragen noindex; Suchmaschinen dürfen sie lesen, aber nicht aufnehmen.
+User-agent: *
+Allow: /

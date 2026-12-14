@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übersicht – FibuFähre Klick-Tutor</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root { --lila: #3b1f6e; --lila-hell: #efe9f8; --rot: #d0021b; --text: #222; --grau: #666; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+       color: var(--text); background: #faf9fc; line-height: 1.55; }
+header { background: var(--lila); color: #fff; padding: 14px 28px; display: flex;
+         align-items: center; gap: 14px; }
+header a { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 14px; }
+header img.logo { width: 48px; height: 48px; display: block; }
+body.blaettern header img.logo { width: 34px; height: 34px; }
+header .titel { font-size: 22px; font-weight: 600; }
+header .unter { opacity: .85; font-size: 14px; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 48px; }
+h1 { color: var(--lila); font-size: 26px; margin: 8px 0 6px; }
+.einleitung { font-size: 16px; color: #333; max-width: 860px; }
+.schritt { background: #fff; border: 1px solid #e3ddef; border-radius: 10px;
+           padding: 18px 22px 20px; margin: 22px 0; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+.schritt h2 { font-size: 19px; margin: 0 0 8px; color: var(--lila); }
+.schritt h2 .nr { display: inline-block; min-width: 30px; height: 30px; border-radius: 15px;
+                  background: var(--lila); color: #fff; text-align: center; font-size: 15px;
+                  line-height: 30px; margin-right: 10px; }
+.bild { margin: 14px 0 6px; }
+.bild img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; cursor: zoom-in; }
+.bild img.gross { cursor: zoom-out; }
+ol.legende { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: n; }
+ol.legende li { counter-increment: n; margin: 6px 0; padding-left: 36px; position: relative; }
+ol.legende li::before { content: counter(n); position: absolute; left: 0; top: 1px;
+                        width: 24px; height: 24px; border-radius: 12px; background: var(--rot);
+                        color: #fff; font-weight: 700; font-size: 13px; text-align: center;
+                        line-height: 24px; }
+.tipp { margin-top: 14px; background: var(--lila-hell); border-left: 4px solid var(--lila);
+        padding: 10px 14px; border-radius: 4px; }
+.tipp b.kopf { color: var(--lila); }
+nav.blaettern { display: flex; justify-content: space-between; margin-top: 30px; gap: 12px; }
+nav.blaettern a { background: var(--lila); color: #fff; padding: 9px 16px; border-radius: 6px;
+                  text-decoration: none; }
+.kapitel { display: block; background: #fff; border: 1px solid #e3ddef; border-radius: 10px;
+           padding: 16px 20px; margin: 14px 0; text-decoration: none; color: inherit; }
+.kapitel:hover { border-color: var(--lila); }
+.kapitel .k { color: var(--lila); font-weight: 600; font-size: 18px; }
+.kapitel.geplant { opacity: .6; pointer-events: none; }
+.kapitel .marke { font-size: 12px; background: #ddd; border-radius: 4px; padding: 1px 6px;
+                  margin-left: 8px; color: #444; font-weight: normal; }
+footer { color: var(--grau); font-size: 12px; text-align: center; padding: 20px; }
+
+/* Schrittleiste (nur mit JavaScript sichtbar) */
+nav.schrittleiste { display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+                    margin: 10px 0 0; }
+body.js nav.schrittleiste { display: flex; }
+nav.schrittleiste button, nav.schrittleiste a.knopf {
+  font: inherit; font-size: 14px; border: 1px solid var(--lila); background: #fff;
+  color: var(--lila); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  text-decoration: none; }
+nav.schrittleiste button.haupt { background: var(--lila); color: #fff; }
+nav.schrittleiste button:disabled { opacity: .35; cursor: default; }
+nav.schrittleiste .punkte { display: flex; gap: 4px; }
+nav.schrittleiste .punkte button { min-width: 32px; padding: 4px 0; border-radius: 16px; }
+nav.schrittleiste .punkte button.aktiv { background: var(--lila); color: #fff; }
+nav.schrittleiste .stand { color: var(--grau); font-size: 13px; margin-left: 4px; }
+nav.schrittleiste .rechts { margin-left: auto; }
+nav.schrittleiste a.umschalten { color: var(--lila); font-size: 13px; cursor: pointer; }
+
+/* Blättern: ein Schritt je Seite, Bild links, Text rechts */
+body.blaettern .schritt { display: none; margin: 14px 0 0; }
+body.blaettern .schritt.aktiv { display: block; }
+body.blaettern nav.blaettern { display: none; }
+body.blaettern main { max-width: 1500px; padding-top: 14px; padding-bottom: 16px; }
+body.blaettern h1 { font-size: 22px; margin: 0; }
+body.blaettern .einleitung.versteckt { display: none; }
+@media (min-width: 1100px) {
+  body.blaettern .schritt .inhalt { display: grid; grid-template-columns: minmax(0, 1fr) 360px;
+                                    gap: 24px; align-items: start; }
+  body.blaettern .schritt .bild { grid-column: 1; grid-row: 1; margin: 0; }
+  body.blaettern .schritt .text { grid-column: 2; grid-row: 1; }
+  body.blaettern .schritt.ohne-bild .inhalt { display: block; max-width: 860px; }
+  body.blaettern .bild img { max-height: calc(100vh - 230px); width: auto; max-width: 100%; }
+}
+body.blaettern header { padding: 10px 28px; }
+body.blaettern header .unter { display: none; }
+
+/* Lupe: Bild in voller Größe */
+#lupe { display: none; position: fixed; inset: 0; background: rgba(20, 10, 40, .95);
+        overflow: auto; z-index: 10; cursor: zoom-out; padding: 24px; }
+#lupe.offen { display: block; }
+#lupe img { display: block; margin: 0 auto; max-width: none; border-radius: 6px;
+            box-shadow: 0 4px 30px rgba(0,0,0,.5); }
+#lupe .hinweis { color: #fff; text-align: center; font-size: 13px; margin-bottom: 10px; }
+
+@media print { .bild img { max-width: 100%; } nav.blaettern, nav.schrittleiste, header a,
+               #lupe { display: none !important; }
+               .schritt { display: block !important; break-inside: avoid; } }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header><a href="index.html"><img class="logo" src="logo.svg" alt="FibuFähre">
+<span><span class="titel">FibuFähre – Klick-Tutor</span><br>
+<span class="unter">GDPdU-Daten nach DATEV · Version 0.11.5</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
+<main>
+<h1>Willkommen</h1>
+<p class='einleitung'>Diese Anleitung führt Schritt für Schritt durch FibuFähre. Die roten Nummern in den Bildern zeigen, wo Sie klicken; daneben steht, was dort geschieht. Ein Klick auf ein Bild zeigt es in voller Größe.</p><p class='einleitung'>Innerhalb eines Kapitels blättern Sie mit <b>„Weiter“</b> und <b>„Zurück“</b>, mit den Pfeiltasten oder über die Schrittnummern. Wer lieber liest, schaltet auf <b>„Alle Schritte untereinander“</b> um.</p><p class='einleitung'>Im Programm öffnet <b>F1</b> in jedem Fenster direkt die passende Stelle dieser Anleitung.</p>
+<a class='kapitel' href='01-einlesen.html'><span class='k'>Kapitel 1: GDPdU-Export einlesen und Spalten zuordnen</span><br>In diesem Kapitel öffnen Sie einen GDPdU-Export, prüfen den Vorschlag für die Spaltenzuordnung und sehen danach die Konten im Kontoblatt. Die Bilder zeigen die Testdaten des Programms.</a>
+<a class='kapitel' href='02-kontoblatt.html'><span class='k'>Kapitel 2: Kontoblatt ansehen und exportieren</span><br>In diesem Kapitel wählen Sie ein Konto, stellen Zeitraum und Filter ein und exportieren Kontoblätter als Excel- und PDF-Datei. Voraussetzung: Der Export ist eingelesen und die Spalten sind zugeordnet (Kapitel 1).</a>
+<a class='kapitel' href='03-datev.html'><span class='k'>Kapitel 3: DATEV-Buchungsstapel und Stammdaten</span><br>In diesem Kapitel erstellen Sie aus dem eingelesenen Export einen DATEV-Buchungsstapel und auf Wunsch die Stammdaten (Kontenbeschriftungen, Debitoren und Kreditoren). Voraussetzung: Der Export ist eingelesen und die Spalten sind zugeordnet (Kapitel 1).</a>
+<a class='kapitel' href='04-power-bi.html'><span class='k'>Kapitel 4: Mehrere Jahre und Power BI</span><br>In diesem Kapitel lesen Sie mehrere Wirtschaftsjahre eines Mandanten ein, erstellen daraus ein Analysepaket und öffnen die Auswertung in Power BI Desktop. Die Bilder zeigen drei Testjahre der Testfirma.</a>
+</main>
+<footer>FibuFähre 0.11.5 · Stand 14.12.2026 · Die Bilder zeigen Testdaten
+des Programms. · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></footer>
+<div id="lupe" title="Klicken oder Esc zum Schließen"><div class="hinweis">Klicken oder Esc
+zum Schließen</div><img alt=""></div>
+<script>
+(function () {
+  document.body.classList.add('js');
+  var lupe = document.getElementById('lupe');
+  var lupenbild = lupe ? lupe.querySelector('img') : null;
+  function lupeZu() { if (lupe) { lupe.classList.remove('offen'); } }
+  document.querySelectorAll('.bild img').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!lupe) { return; }
+      lupenbild.src = b.src; lupenbild.alt = b.alt; lupe.classList.add('offen');
+    });
+  });
+  if (lupe) { lupe.addEventListener('click', lupeZu); }
+
+  var schritte = Array.prototype.slice.call(document.querySelectorAll('.schritt'));
+  var leiste = document.querySelector('nav.schrittleiste');
+  if (!schritte.length || !leiste) {
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lupeZu(); } });
+    return;
+  }
+  var zurueck = leiste.querySelector('.zurueck'), weiter = leiste.querySelector('.weiter');
+  var stand = leiste.querySelector('.stand'), umschalten = leiste.querySelector('.umschalten');
+  var punkte = leiste.querySelector('.punkte');
+  var einleitung = document.querySelector('.einleitung');
+  var vorher = leiste.getAttribute('data-vorher'), nachher = leiste.getAttribute('data-nachher');
+  var nachherText = leiste.getAttribute('data-nachher-text');
+  var aktuell = 0, blaettern = true;
+  try { blaettern = localStorage.getItem('tutorAlle') !== '1'; } catch (e) { }
+
+  schritte.forEach(function (s, i) {
+    var k = document.createElement('button');
+    k.type = 'button'; k.textContent = String(i + 1);
+    k.title = s.querySelector('h2').textContent.replace(/^\d+/, '');
+    k.addEventListener('click', function () { zeige(i); });
+    punkte.appendChild(k);
+  });
+
+  function zeige(i, ohneHash) {
+    aktuell = Math.max(0, Math.min(schritte.length - 1, i));
+    schritte.forEach(function (s, j) { s.classList.toggle('aktiv', j === aktuell); });
+    punkte.querySelectorAll('button').forEach(function (k, j) {
+      k.classList.toggle('aktiv', j === aktuell); });
+    stand.textContent = 'Schritt ' + (aktuell + 1) + ' von ' + schritte.length;
+    zurueck.textContent = aktuell === 0 ? '← ' + leiste.getAttribute('data-vorher-text')
+                                        : '← Zurück';
+    weiter.textContent = aktuell === schritte.length - 1 ? nachherText + ' →' : 'Weiter →';
+    if (einleitung) { einleitung.classList.toggle('versteckt', aktuell > 0); }
+    if (!ohneHash && history.replaceState) {
+      history.replaceState(null, '', '#schritt-' + (aktuell + 1)); }
+    window.scrollTo(0, 0);
+    passeBildAn();
+  }
+  // Bild so hoch, dass es ohne Scrollen ganz zu sehen ist (nur Bild links, Text rechts)
+  function passeBildAn() {
+    var b = blaettern ? schritte[aktuell].querySelector('.bild img') : null;
+    document.querySelectorAll('.bild img').forEach(function (x) { x.style.maxHeight = ''; });
+    if (!b || window.innerWidth < 1100) { return; }
+    var frei = window.innerHeight - b.getBoundingClientRect().top - 24;
+    b.style.maxHeight = Math.max(320, frei) + 'px';
+  }
+  window.addEventListener('resize', passeBildAn);
+  function setzeArt(b) {
+    blaettern = b;
+    document.body.classList.toggle('blaettern', b);
+    punkte.style.display = stand.style.display = zurueck.style.display =
+      weiter.style.display = b ? '' : 'none';
+    umschalten.textContent = b ? 'Alle Schritte untereinander' : 'Schritt für Schritt blättern';
+    try { localStorage.setItem('tutorAlle', b ? '0' : '1'); } catch (e) { }
+    if (b) { zeige(aktuell, true); } else { passeBildAn(); }
+  }
+  zurueck.addEventListener('click', function () {
+    if (aktuell > 0) { zeige(aktuell - 1); } else { location.href = vorher; } });
+  weiter.addEventListener('click', function () {
+    if (aktuell < schritte.length - 1) { zeige(aktuell + 1); } else { location.href = nachher; } });
+  umschalten.addEventListener('click', function (e) { e.preventDefault(); setzeArt(!blaettern); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { lupeZu(); return; }
+    if (!blaettern || (lupe && lupe.classList.contains('offen'))) { return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { weiter.click(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { zurueck.click(); e.preventDefault(); }
+  });
+  var m = /^#schritt-(\d+)$/.exec(location.hash);
+  aktuell = m ? parseInt(m[1], 10) - 1 : 0;
+  setzeArt(blaettern);
+  window.addEventListener('load', passeBildAn);
+  if (!blaettern) {
+    schritte.forEach(function (s) { s.classList.add('aktiv'); });
+    if (m && schritte[aktuell]) { schritte[aktuell].scrollIntoView(); }   // Sprung aus F1
+  }
+})();
+</script>
+</body>
+</html>
