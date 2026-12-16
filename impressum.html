@@ -22,7 +22,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 28px 28px 48px; }
 h1 { color: var(--lila); font-size: 30px; margin: 10px 0 8px; }
 h2 { color: var(--lila); font-size: 21px; margin: 30px 0 8px; }
 h3 { font-size: 16px; margin: 18px 0 4px; }
-.lead { font-size: 18px; color: #333; max-width: 760px; }
+.lead { font-size: 18px; color: #333; }
 .knopf { display: inline-block; background: var(--lila); color: #fff; padding: 10px 18px;
          border-radius: 6px; text-decoration: none; margin: 8px 10px 8px 0; }
 .knopf.hell { background: #fff; color: var(--lila); border: 1px solid var(--lila); }
@@ -32,13 +32,20 @@ h3 { font-size: 16px; margin: 18px 0 4px; }
          text-decoration: none; color: inherit; }
 a.karte:hover { border-color: var(--lila); }
 .karte b { color: var(--lila); display: block; margin-bottom: 4px; }
+.raster.breit { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.karte h3 { color: var(--lila); margin: 0 0 6px; }
+.karte p { margin: 0 0 8px; }
+.liste { padding-left: 22px; } .liste li { margin: 4px 0; }
+main a { color: var(--lila); }
+.bild a { display: block; cursor: zoom-in; }
 .bild img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; display: block; }
 .bild .unterschrift { color: var(--grau); font-size: 13px; margin-top: 6px; }
 .hinweis { background: var(--lila-hell); border-left: 4px solid var(--lila); padding: 10px 14px;
            border-radius: 4px; margin: 18px 0; }
 footer { color: var(--grau); font-size: 13px; text-align: center; padding: 22px; }
 footer a { color: var(--grau); }
-@media (max-width: 700px) { header { flex-wrap: wrap; } header nav { margin-left: 0; } }
+@media (max-width: 700px) { header { flex-wrap: wrap; } header nav { margin-left: 0; }
+                            .raster.breit { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -60,6 +67,6 @@ footer a { color: var(--grau); }
 <h2>Haftung für Links</h2>
 <p>Diese Webseite enthält Links zu Webseiten Dritter. Für deren Inhalte ist der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden solche Links umgehend entfernt.</p>
 </main>
-<footer>FibuFähre · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Stand 14.12.2026<br>DATEV ist eine Marke der DATEV eG, Power BI eine Marke der Microsoft Corporation. FibuFähre ist ein unabhängiges Programm und kein Produkt dieser Unternehmen.</footer>
+<footer>FibuFähre · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Stand 16.12.2026<br>DATEV ist eine Marke der DATEV eG, Power BI eine Marke der Microsoft Corporation. FibuFähre ist ein unabhängiges Programm und kein Produkt dieser Unternehmen.</footer>
 </body>
 </html>

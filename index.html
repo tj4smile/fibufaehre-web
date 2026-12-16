@@ -22,7 +22,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 28px 28px 48px; }
 h1 { color: var(--lila); font-size: 30px; margin: 10px 0 8px; }
 h2 { color: var(--lila); font-size: 21px; margin: 30px 0 8px; }
 h3 { font-size: 16px; margin: 18px 0 4px; }
-.lead { font-size: 18px; color: #333; max-width: 760px; }
+.lead { font-size: 18px; color: #333; }
 .knopf { display: inline-block; background: var(--lila); color: #fff; padding: 10px 18px;
          border-radius: 6px; text-decoration: none; margin: 8px 10px 8px 0; }
 .knopf.hell { background: #fff; color: var(--lila); border: 1px solid var(--lila); }
@@ -32,13 +32,20 @@ h3 { font-size: 16px; margin: 18px 0 4px; }
          text-decoration: none; color: inherit; }
 a.karte:hover { border-color: var(--lila); }
 .karte b { color: var(--lila); display: block; margin-bottom: 4px; }
+.raster.breit { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.karte h3 { color: var(--lila); margin: 0 0 6px; }
+.karte p { margin: 0 0 8px; }
+.liste { padding-left: 22px; } .liste li { margin: 4px 0; }
+main a { color: var(--lila); }
+.bild a { display: block; cursor: zoom-in; }
 .bild img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; display: block; }
 .bild .unterschrift { color: var(--grau); font-size: 13px; margin-top: 6px; }
 .hinweis { background: var(--lila-hell); border-left: 4px solid var(--lila); padding: 10px 14px;
            border-radius: 4px; margin: 18px 0; }
 footer { color: var(--grau); font-size: 13px; text-align: center; padding: 22px; }
 footer a { color: var(--grau); }
-@media (max-width: 700px) { header { flex-wrap: wrap; } header nav { margin-left: 0; } }
+@media (max-width: 700px) { header { flex-wrap: wrap; } header nav { margin-left: 0; }
+                            .raster.breit { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -49,22 +56,27 @@ footer a { color: var(--grau); }
 <a href="datenschutz.html">Datenschutz</a></nav></header>
 <main>
 <h1>FibuFähre</h1>
-<p class='lead'>FibuFähre ist ein Windows-Programm für Steuerberater und Buchhalter. Es liest Buchführungsdaten im GDPdU-Format (Datenträgerüberlassung nach den GoBD) und macht daraus Kontoblätter, DATEV-Buchungsstapel und Auswertungen.</p>
-<p><a class='knopf' href='hilfe/index.html'>Zum Klick-Tutor</a><a class='knopf hell' href='mailto:thomas.j.krieger@gmx.de'>Kontakt</a></p>
-<div class='raster'>
-<a class='karte' href='hilfe/01-einlesen.html'><b>GDPdU-Export einlesen</b>Exporte aus DATEV, SAP, Lexware und anderen Programmen öffnen; die Spalten werden automatisch erkannt und lassen sich anpassen.</a>
-<a class='karte' href='hilfe/02-kontoblatt.html'><b>Kontoblätter</b>Jedes Konto mit Saldovortrag, laufendem Saldo, Filtern und Monatssummen; Export als Excel und PDF.</a>
-<a class='karte' href='hilfe/03-datev.html'><b>DATEV-Buchungsstapel</b>Buchungsstapel und Stammdaten im DATEV-Format, mit Prüfprotokoll und Umschlüsselung von Konten.</a>
-<a class='karte' href='hilfe/04-power-bi.html'><b>Mehrere Jahre und Power BI</b>Mehrere Wirtschaftsjahre zu einem Analysepaket zusammenfassen und mit einer Power-BI-Vorlage auswerten.</a>
+<p class='lead'>FibuFähre ist ein Windows-Programm für Steuerberater, Buchhalter und Unternehmen. Es liest Buchführungsdaten aus einer Datenträgerüberlassung nach den GoBD (GDPdU-Format), zeigt sie übersichtlich als Kontoblätter und bringt sie als Buchungsstapel und Stammdaten nach DATEV oder als Analysepaket nach Power BI.</p>
+<p class='hinweis'>Diese Webseite ist im Aufbau. FibuFähre befindet sich in der Entwicklung (Version 0.12.1); Testversion, Lizenzen und Power-BI-Vorlagen werden hier nach und nach bereitgestellt. Bis dahin zeigt der Klick-Tutor Schritt für Schritt, wie das Programm arbeitet.</p>
+<div class='bild'><a href='hilfe/bilder/web-kontoblatt.png' title='Bild in voller Größe öffnen'><img src='hilfe/bilder/web-kontoblatt.png' alt='Kontoblatt in FibuFähre'></a><div class='unterschrift'>Kontoblatt mit Kontenliste, Buchungen und Monatssummen (Testdaten) – zum Vergrößern anklicken</div></div>
+<h2>Was FibuFähre leistet</h2>
+<div class='raster breit'>
+<div class='karte'><h3>GDPdU-Export einlesen</h3><p>Sie öffnen den Ordner einer Datenträgerüberlassung (index.xml) – etwa aus DATEV, SAP, Lexware oder Sage. FibuFähre erkennt Tabellen und Spalten automatisch; Sie sehen die Zuordnung und können sie anpassen. Der Export selbst bleibt dabei unverändert.</p><a href='hilfe/01-einlesen.html'>Im Klick-Tutor ansehen</a></div>
+<div class='karte'><h3>Kontoblätter</h3><p>Jedes Konto mit Saldovortrag, laufendem Saldo, Belegnummer, Buchungstext und Gegenkonto. Filter nach Zeitraum, Rechnungslegungsbereich (Handels- oder Steuerrecht), Gegenkonto und Betrag, dazu Monatssummen. Export als Excel und PDF.</p><a href='hilfe/02-kontoblatt.html'>Im Klick-Tutor ansehen</a></div>
+<div class='karte'><h3>DATEV-Buchungsstapel und Stammdaten</h3><p>Buchungen, Kontenbeschriftungen sowie Debitoren und Kreditoren im DATEV-Format – für alle oder nur ausgewählte Konten. Steuern als BU-Schlüssel, Umschlüsselung von Konten, Eröffnungswerte wahlweise, Kostenstellen, wo vorhanden. Ein Prüfprotokoll zeigt vor dem Import, worauf zu achten ist; Stapel werden nie festgeschrieben.</p><a href='hilfe/03-datev.html'>Im Klick-Tutor ansehen</a></div>
+<div class='karte'><h3>Mehrere Jahre und Power BI</h3><p>Mehrere Wirtschaftsjahre lassen sich zu einem Analysepaket zusammenfassen und mit der Power-BI-Vorlage FibuRadar auswerten: Bilanz und GuV im Jahresvergleich, Buchungstexte und Auffälligkeiten – so, wie eine Betriebsprüfung auf die Daten blickt.</p><a href='hilfe/04-power-bi.html'>Im Klick-Tutor ansehen</a></div>
 </div>
-<div class='bild'><img src='hilfe/bilder/web-kontoblatt.png' alt='Kontoblatt in FibuFähre'><div class='unterschrift'>Kontoblatt mit Kontenliste, Buchungen und Monatssummen (Testdaten)</div></div>
-<h2>Stand der Entwicklung</h2>
-<p>FibuFähre ist in Entwicklung (Version 0.11.5). Eine Testversion zum Ausprobieren ist in Vorbereitung. Bis dahin zeigt der Klick-Tutor Schritt für Schritt, wie das Programm arbeitet.</p>
+<h2>Wofür Sie es brauchen</h2>
+<ul class='liste'><li>Mandatsübernahme: Buchführung des Vorberaters aus dessen GDPdU-Export nach DATEV übernehmen</li><li>Systemwechsel: Daten aus SAP, Lexware oder Sage lesbar machen und weiterverarbeiten</li><li>Jahresabschluss: Konten prüfen, Kontoblätter für die Akte als PDF oder Excel</li><li>Betriebsprüfung: den Datenbestand vorab so ansehen, wie der Prüfer ihn sieht</li></ul>
 <h2>Daten bleiben auf Ihrem Rechner</h2>
-<p>FibuFähre arbeitet vollständig auf Ihrem PC. Die Buchführungsdaten werden nicht ins Internet übertragen; der Export selbst bleibt unverändert.</p>
+<p>FibuFähre arbeitet vollständig auf Ihrem PC oder Terminalserver. Buchführungsdaten werden nicht ins Internet übertragen, und es gibt keine Cloud. Der Export, den Sie einlesen, wird nicht verändert.</p>
+<h2>Woher der Name kommt</h2>
+<p><b>Fibu</b> steht für Finanzbuchhaltung. Eine <b>Fähre</b> bringt Fracht sicher von einem Ufer ans andere. Genau das tut das Programm: Es holt die Buchführung aus dem Export des einen Systems ab und setzt sie dort ab, wo Sie damit arbeiten – im Kontoblatt, in DATEV oder in Power BI. Das Logo zeigt diese Fähre mit einem Kontoblatt an Bord.</p>
+<h2>Stand der Entwicklung</h2>
+<p>FibuFähre ist in Entwicklung und wird mit Testdaten erprobt. Als Nächstes folgen eine Testversion zum Herunterladen und Lizenzen. Wenn Sie informiert werden möchten, sobald es so weit ist, schreiben Sie eine kurze E-Mail.</p>
 <h2>Kontakt</h2>
 <p>Fragen und Anregungen gern per E-Mail an <a href='mailto:thomas.j.krieger@gmx.de'>thomas.j.krieger@gmx.de</a>.</p>
 </main>
-<footer>FibuFähre · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Stand 14.12.2026<br>DATEV ist eine Marke der DATEV eG, Power BI eine Marke der Microsoft Corporation. FibuFähre ist ein unabhängiges Programm und kein Produkt dieser Unternehmen.</footer>
+<footer>FibuFähre · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Stand 16.12.2026<br>DATEV ist eine Marke der DATEV eG, Power BI eine Marke der Microsoft Corporation. FibuFähre ist ein unabhängiges Programm und kein Produkt dieser Unternehmen.</footer>
 </body>
 </html>

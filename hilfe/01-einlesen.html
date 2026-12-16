@@ -102,7 +102,7 @@ body.blaettern header .unter { display: none; }
 <body>
 <header><a href="index.html"><img class="logo" src="logo.svg" alt="FibuFähre">
 <span><span class="titel">FibuFähre – Klick-Tutor</span><br>
-<span class="unter">GDPdU-Daten nach DATEV · Version 0.11.5</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
+<span class="unter">GDPdU-Daten nach DATEV · Version 0.12.1</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
 <main>
 <h1>Kapitel 1: GDPdU-Export einlesen und Spalten zuordnen</h1>
 <p class='einleitung'>In diesem Kapitel öffnen Sie einen GDPdU-Export, prüfen den Vorschlag für die Spaltenzuordnung und sehen danach die Konten im Kontoblatt. Die Bilder zeigen die Testdaten des Programms.</p>
@@ -123,7 +123,9 @@ body.blaettern header .unter { display: none; }
 </div></section>
 <section class='schritt' data-schritt='3'><div class='inhalt'><div class='text'>
 <h2><span class='nr'>3</span>Einlesen abwarten</h2>
-<p>FibuFähre liest alle Tabellen des Exports ein. Bei großen Exporten kann das einige Minuten dauern; mit <b>„Abbrechen“</b> lässt sich der Vorgang beenden.</p><p>Beim nächsten Öffnen desselben Ordners entfällt das Einlesen, solange sich der Export nicht geändert hat.</p>
+<p>FibuFähre liest alle Tabellen des Exports ein und erstellt danach die Buchungsliste. Bei großen Exporten kann das einige Minuten dauern.</p><p>Beim nächsten Öffnen desselben Ordners entfällt das Einlesen, solange sich der Export nicht geändert hat.</p>
+<ol class='legende'><li>Die Fähre fährt mit dem Fortschritt über die Festplatten</li><li>Gelesene Sätze bzw. später die Zahl der Buchungen</li><li>Arbeitsschritte: erledigte Schritte bekommen einen grünen Haken</li><li><b>Abbrechen</b> beendet das Einlesen; der Export bleibt unverändert</li></ol>
+<div class='tipp'><b class='kopf'>Tipp:</b> Die Dauer jedes Schritts steht im Ablaufprotokoll (%LOCALAPPDATA%\FibuFaehre\ablaufprotokoll.txt). Auf einem Terminalserver das Programm möglichst lokal installieren statt im Netzprofil – das beschleunigt Start und Einlesen deutlich.</div>
 </div>
 <div class='bild'><img src='bilder/01-03-einlesen.png' alt='Einlesen abwarten' title='Klicken zum Vergrößern'></div>
 </div></section>
@@ -158,7 +160,7 @@ body.blaettern header .unter { display: none; }
 </div></section>
 <nav class='blaettern'><a href='index.html'>← Übersicht</a><a href='02-kontoblatt.html'>Kapitel 2 →</a></nav>
 </main>
-<footer>FibuFähre 0.11.5 · Stand 14.12.2026 · Die Bilder zeigen Testdaten
+<footer>FibuFähre 0.12.1 · Stand 16.12.2026 · Die Bilder zeigen Testdaten
 des Programms. · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></footer>
 <div id="lupe" title="Klicken oder Esc zum Schließen"><div class="hinweis">Klicken oder Esc
 zum Schließen</div><img alt=""></div>

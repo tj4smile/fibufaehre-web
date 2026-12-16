@@ -102,7 +102,7 @@ body.blaettern header .unter { display: none; }
 <body>
 <header><a href="index.html"><img class="logo" src="logo.svg" alt="FibuFähre">
 <span><span class="titel">FibuFähre – Klick-Tutor</span><br>
-<span class="unter">GDPdU-Daten nach DATEV · Version 0.11.5</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
+<span class="unter">GDPdU-Daten nach DATEV · Version 0.12.1</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
 <main>
 <h1>Kapitel 2: Kontoblatt ansehen und exportieren</h1>
 <p class='einleitung'>In diesem Kapitel wählen Sie ein Konto, stellen Zeitraum und Filter ein und exportieren Kontoblätter als Excel- und PDF-Datei. Voraussetzung: Der Export ist eingelesen und die Spalten sind zugeordnet (Kapitel 1).</p>
@@ -144,9 +144,17 @@ body.blaettern header .unter { display: none; }
 </div>
 <div class='bild'><img src='bilder/02-05-pdf.png' alt='Ergebnis: PDF und Excel' title='Klicken zum Vergrößern'></div>
 </div></section>
+<section class='schritt' data-schritt='6'><div class='inhalt'><div class='text'>
+<h2><span class='nr'>6</span>Saldenliste exportieren</h2>
+<p>Die <b>Saldenliste</b> zeigt alle Konten mit EB-Wert bzw. Vortrag, Soll, Haben und Saldo. Klicken Sie auf <b>„Saldenliste …“</b> unter der Kontenliste, im Menü <b>Datei</b> auf <b>„Saldenliste exportieren (Excel/PDF) …“</b> oder drücken Sie <b>Strg+L</b>.</p><p>Rechnungslegungsbereich, Zeitraum und Saldodarstellung übernimmt FibuFähre aus der Kontoblatt-Ansicht.</p>
+<ol class='legende'><li><b>Format</b>: Excel, PDF oder beides</li><li><b>Konten</b>: Sachkonten und/oder Personenkonten; Konten ohne Saldo und Bewegung weglassen; auf Wunsch nur Konten mit Abweichung</li><li><b>Abgleich</b>: Liefert der Export selbst Salden mit (DATEV-Monatsverkehrszahlen oder eine Saldentabelle), steht daneben der „Saldo lt. Export“ und die Differenz. Konten mit Abweichung sind gelb markiert</li><li><b>Exportieren</b>: erstellt die Dateien</li></ol>
+<div class='tipp'><b class='kopf'>Tipp:</b> Manche Programme (z. B. Diamant) liefern in der Saldentabelle mehrere Zeilen je Konto – je Wirtschaftsjahr und Buchungsperiode, mit einer laufenden „Nummer“ als Schlüssel. FibuFähre wählt das passende Wirtschaftsjahr, erkennt, ob die Periodenwerte Bewegungen oder aufgelaufene Salden sind, und nennt die Deutung in der Saldenliste.</div>
+</div>
+<div class='bild'><img src='bilder/02-06-saldenliste.png' alt='Saldenliste exportieren' title='Klicken zum Vergrößern'></div>
+</div></section>
 <nav class='blaettern'><a href='01-einlesen.html'>← Kapitel 1</a><a href='03-datev.html'>Kapitel 3 →</a></nav>
 </main>
-<footer>FibuFähre 0.11.5 · Stand 14.12.2026 · Die Bilder zeigen Testdaten
+<footer>FibuFähre 0.12.1 · Stand 16.12.2026 · Die Bilder zeigen Testdaten
 des Programms. · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></footer>
 <div id="lupe" title="Klicken oder Esc zum Schließen"><div class="hinweis">Klicken oder Esc
 zum Schließen</div><img alt=""></div>
