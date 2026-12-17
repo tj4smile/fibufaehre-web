@@ -102,7 +102,7 @@ body.blaettern header .unter { display: none; }
 <body>
 <header><a href="index.html"><img class="logo" src="logo.svg" alt="FibuFähre">
 <span><span class="titel">FibuFähre – Klick-Tutor</span><br>
-<span class="unter">GDPdU-Daten nach DATEV · Version 0.12.3</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
+<span class="unter">GDPdU-Daten nach DATEV · Version 0.12.4</span></span></a><nav style="margin-left:auto;display:flex;gap:20px;font-size:15px"><a href="../index.html">fibufaehre.de</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></header>
 <main>
 <h1>Kapitel 1: GDPdU-Export einlesen und Spalten zuordnen</h1>
 <p class='einleitung'>In diesem Kapitel öffnen Sie einen GDPdU-Export, prüfen den Vorschlag für die Spaltenzuordnung und sehen danach die Konten im Kontoblatt. Die Bilder zeigen die Testdaten des Programms.</p>
@@ -154,13 +154,21 @@ body.blaettern header .unter { display: none; }
 <section class='schritt' data-schritt='7'><div class='inhalt'><div class='text'>
 <h2><span class='nr'>7</span>Später ändern oder neu einlesen</h2>
 <p>Die Zuordnung und das Einlesen lassen sich jederzeit wiederholen.</p>
-<ol class='legende'><li><b>Neu einlesen</b> (F5): Export erneut lesen, z. B. nach einem neuen Export in denselben Ordner</li><li><b>Spalten zuordnen</b> (F6): Zuordnung ändern; die Buchungsliste wird neu erstellt</li><li><b>Tabellen des Exports</b>: alle Tabellen mit Daten, Spalten und Prüfergebnissen (z. B. Dateien, die nicht in der index.xml beschrieben sind)</li></ol>
+<ol class='legende'><li><b>Neu einlesen</b> (F5): Export erneut lesen, z. B. nach einem neuen Export in denselben Ordner</li><li><b>Spalten zuordnen</b> (F6): Zuordnung ändern; die Buchungsliste wird neu erstellt. Daneben im Menü Datei: <b>Spalten aufteilen</b> (nächster Schritt)</li><li><b>Tabellen des Exports</b>: alle Tabellen mit Daten, Spalten und Prüfergebnissen (z. B. Dateien, die nicht in der index.xml beschrieben sind)</li></ol>
 </div>
 <div class='bild'><img src='bilder/01-07-aendern.png' alt='Später ändern oder neu einlesen' title='Klicken zum Vergrößern'></div>
 </div></section>
+<section class='schritt' data-schritt='8'><div class='inhalt'><div class='text'>
+<h2><span class='nr'>8</span>Spalten aufteilen (z. B. Konto und Bezeichnung in einem Feld)</h2>
+<p>Manche Programme exportieren zwei Angaben in einer Spalte, z. B. <b>„1200 • Bank“</b>. Über <b>Datei → Spalten aufteilen …</b> teilen Sie solche Spalten an einem Trennzeichen in neue Spalten auf, z. B. „Kontonummer“ und „Kontobezeichnung“. Danach öffnet sich die Spaltenzuordnung, in der Sie die neuen Spalten zuordnen.</p><p>Die Einstellung gilt für alle Exporte mit demselben Aufbau, also z. B. auch für weitere Wirtschaftsjahre derselben Quelle. Der Export selbst bleibt unverändert.</p>
+<ol class='legende'><li><b>Trennzeichen</b>: aus der Liste wählen oder selbst eingeben (auch mehrere Zeichen; „Tab“ = Tabulator)</li><li><b>Spalten suchen</b>: findet in allen Tabellen Spalten, in denen das Zeichen in den meisten Werten vorkommt</li><li><b>Aufzuteilende Spalten</b>: Trennzeichen und Namen der neuen Spalten (mit ; getrennt) lassen sich ändern; „Spalte hinzufügen …“ und „Entfernen“ darunter</li><li><b>Vorschau</b>: die ersten Werte und wie sie aufgeteilt werden</li><li><b>Spaltentrennzeichen je Tabelle</b>: nur ändern, wenn die index.xml ein falsches Zeichen nennt; die Tabelle wird dann neu eingelesen</li><li><b>Übernehmen und Spalten zuordnen</b>: Spalten anlegen und die Zuordnung öffnen</li></ol>
+<div class='tipp'><b class='kopf'>Tipp:</b> Geteilt wird am ersten Vorkommen des Zeichens; Leerzeichen am Rand der Teile entfallen. Die Originalspalte bleibt erhalten.</div>
+</div>
+<div class='bild'><img src='bilder/01-08-aufteilen.png' alt='Spalten aufteilen (z. B. Konto und Bezeichnung in einem Feld)' title='Klicken zum Vergrößern'></div>
+</div></section>
 <nav class='blaettern'><a href='index.html'>← Übersicht</a><a href='02-kontoblatt.html'>Kapitel 2 →</a></nav>
 </main>
-<footer>FibuFähre 0.12.3 · Stand 16.12.2026 · Die Bilder zeigen Testdaten
+<footer>FibuFähre 0.12.4 · Stand 17.12.2026 · Die Bilder zeigen Testdaten
 des Programms. · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></footer>
 <div id="lupe" title="Klicken oder Esc zum Schließen"><div class="hinweis">Klicken oder Esc
 zum Schließen</div><img alt=""></div>
